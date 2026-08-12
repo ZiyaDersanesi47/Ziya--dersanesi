@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+:root{--green:#075b3b;--light:#f8f3e6;--cream:#fffaf0;--text:#25332b}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f0e5;color:var(--text)}
+.topbar{height:64px;background:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;border-bottom:1px solid #e7dfcf}
+.icon-btn{border:0;background:none;font-size:24px;color:var(--green);cursor:pointer}
+.brand{font-weight:800;color:var(--green);font-size:18px}
+.hero{margin:16px;border-radius:22px;padding:28px 20px;text-align:center;background:linear-gradient(145deg,#fffdf6,#e8dcc2);box-shadow:0 5px 18px #00000010}
+.hero-icon{font-size:45px;color:#b28a35}
+.hero h1{margin:7px 0 4px;font-size:26px;color:var(--green)}
+.hero p{margin:0;color:#6d6b62}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 100px}
+.card{border:0;border-radius:16px;padding:17px 13px;text-align:left;min-height:112px;cursor:pointer;box-shadow:0 3px 10px #0000000b;color:#31443a;display:flex;flex-direction:column;gap:5px;font-size:17px}
+.card small{font-size:12px;color:#6d6d65}
+.green{background:#e7f0da}.gold{background:#f7e7c8}.purple{background:#e7ddf3}.blue{background:#dcecf2}.cream{background:#f2e9d5}.pink{background:#f5dddd}.gray{background:#e7e9e4}.info{background:#eee9dd}
+.content{margin:0 16px 100px;background:#fffdf7;border-radius:18px;padding:18px;display:none}
+.content h2{margin-top:0;color:var(--green)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:var(--green);display:flex;justify-content:space-around;align-items:center;z-index:10}
+.bottom-nav button{background:none;border:0;color:#d8e6d8;font-size:22px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.bottom-nav span{font-size:10px}.bottom-nav .active{color:#fff0a8}
+@media(min-width:800px){main{max-width:900px;margin:auto}.cards{grid-template-columns:repeat(4,1fr)}.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-radius:20px 20px 0 0}.hero{margin-top:30px}}

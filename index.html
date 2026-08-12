@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ziya Dersanesi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" onclick="toggleMenu()">☰</button>
+    <div class="brand">☪ <span>Ziya Dersanesi</span></div>
+    <button class="icon-btn">♧</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-icon">☪</div>
+      <h1>Ziya Dersanesi</h1>
+      <p>İlim öğrenmek, Allah'a yaklaşmaktır.</p>
+    </section>
+
+    <section class="cards">
+      <button class="card green" onclick="openSection('İlmihal 1')">📗 <b>İlmihal 1</b><small>Temel dini bilgiler</small></button>
+      <button class="card gold" onclick="openSection('İlmihal 2')">📕 <b>İlmihal 2</b><small>İleri seviye dini bilgiler</small></button>
+      <button class="card purple" onclick="openSection('Tecvid')">📜 <b>Tecvid</b><small>Kur'an okuma kuralları</small></button>
+      <button class="card blue" onclick="openSection('Elif-Bâ')">أب <b>Elif-Bâ</b><small>Harfleri öğreniyorum</small></button>
+      <button class="card cream" onclick="openSection('Kur’an-ı Kerim')">📖 <b>Kur’an-ı Kerim</b><small>Okuma ve öğrenme</small></button>
+      <button class="card pink" onclick="openSection('Favoriler')">★ <b>Favoriler</b><small>Kaydettiğin içerikler</small></button>
+      <button class="card gray" onclick="openSection('Ayarlar')">⚙️ <b>Ayarlar</b><small>Uygulama ayarları</small></button>
+      <button class="card info" onclick="openSection('Hakkında')">ⓘ <b>Hakkında</b><small>Uygulama bilgileri</small></button>
+    </section>
+
+    <section id="content" class="content">
+      <h2>Hoş geldin 👋</h2>
+      <p>Öğrenmek istediğin bölümü seç.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active">⌂<span>Ana Sayfa</span></button>
+    <button>⌕<span>Arama</span></button>
+    <button>☆<span>Favoriler</span></button>
+    <button>⚙<span>Ayarlar</span></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
