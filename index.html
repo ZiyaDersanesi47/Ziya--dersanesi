@@ -10,8 +10,22 @@
   <header class="topbar">
     <button class="icon-btn" onclick="toggleMenu()">☰</button>
     <div class="brand">☪ <span>Ziya Dersanesi</span></div>
-    <button class="icon-btn">♧</button>
+    <button class="login-btn" onclick="showLogin()">Giriş Yap</button>
   </header>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-box">
+      <button class="close" onclick="closeLogin()">×</button>
+      <div class="login-logo">☪</div>
+      <h2>Ziya Dersanesi</h2>
+      <p class="muted">Hesabına giriş yap</p>
+      <input id="email" type="email" placeholder="E-posta">
+      <input id="password" type="password" placeholder="Şifre">
+      <button class="primary" onclick="login()">Giriş Yap</button>
+      <button class="secondary" onclick="showRegister()">Hesap Oluştur</button>
+      <p id="loginMsg" class="msg"></p>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
