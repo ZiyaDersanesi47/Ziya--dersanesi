@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ziya Dersanesi - İlmihal 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f0e5;color:#26352d}
+header{height:64px;background:#fffaf0;display:flex;align-items:center;gap:14px;padding:0 16px;position:sticky;top:0;border-bottom:1px solid #e5dece;z-index:5}
+.back{border:0;background:none;font-size:28px;color:#075b3b}.title{font-size:20px;font-weight:800;color:#075b3b}
+main{max-width:900px;margin:auto;padding:16px 16px 90px}.hero{padding:24px 18px;border-radius:22px;background:linear-gradient(145deg,#fffdf6,#e8dcc2);text-align:center;margin-bottom:16px}.hero .icon{font-size:40px}.hero h1{margin:5px 0;color:#075b3b}.hero p{margin:0;color:#6d6b62}
+.topic{width:100%;border:0;border-radius:15px;background:#fffdf7;margin:9px 0;padding:16px;text-align:left;display:flex;align-items:center;gap:13px;box-shadow:0 3px 12px #0000000c;cursor:pointer}.num{width:38px;height:38px;border-radius:50%;background:#e7f0da;color:#075b3b;display:grid;place-items:center;font-weight:800}.topic b{font-size:17px}.topic small{display:block;color:#777;margin-top:4px}
+.lesson{display:none;background:#fffdf7;border-radius:18px;padding:20px;margin-top:16px;line-height:1.65}.lesson h2{color:#075b3b}.note{padding:12px;border-radius:12px;background:#f1eadb}.actions{display:flex;gap:8px;margin-top:18px}.actions button{flex:1;padding:12px;border-radius:11px;border:1px solid #075b3b;background:white;color:#075b3b;font-weight:700}.actions .fav{background:#075b3b;color:white}
+</style>
+</head>
+<body>
+<header><button class="back" onclick="history.back()">‹</button><div class="title">İlmihal 1</div></header>
+<main>
+<section class="hero"><div class="icon">📗</div><h1>İlmihal 1</h1><p>Temel dini bilgiler</p></section>
+<section id="topics">
+<button class="topic" onclick="lesson(1,'İman')"><span class="num">1</span><div><b>İman</b><small>İman esasları ve temel bilgiler</small></div></button>
+<button class="topic" onclick="lesson(2,'Temizlik')"><span class="num">2</span><div><b>Temizlik</b><small>Abdest, gusül ve temizlik hükümleri</small></div></button>
+<button class="topic" onclick="lesson(3,'Namaz')"><span class="num">3</span><div><b>Namaz</b><small>Namazın şartları ve kılınışı</small></div></button>
+<button class="topic" onclick="lesson(4,'Oruç')"><span class="num">4</span><div><b>Oruç</b><small>Oruçla ilgili temel hükümler</small></div></button>
+<button class="topic" onclick="lesson(5,'Zekât')"><span class="num">5</span><div><b>Zekât</b><small>Zekât ve ilgili temel bilgiler</small></div></button>
+<button class="topic" onclick="lesson(6,'Hac')"><span class="num">6</span><div><b>Hac</b><small>Hac ibadetine giriş</small></div></button>
+<button class="topic" onclick="lesson(7,'Kurban')"><span class="num">7</span><div><b>Kurban</b><small>Kurban ibadeti hakkında temel bilgiler</small></div></button>
+</section>
+<section id="lesson" class="lesson"></section>
+</main>
+<script>
+const texts={
+'İman':'Bu bölümün tam ders metnini kullandığın ilmihal kaynağına göre ekleyeceğiz. Böylece içerik kaynakla uyumlu olacak.',
+'Temizlik':'Bu bölümde abdest, gusül ve temizlik konularını kaynak metne göre işleyeceğiz.',
+'Namaz':'Bu bölümde namazın şartları, vakitleri ve kılınışı kaynak metne göre yer alacak.',
+'Oruç':'Bu bölümde oruçla ilgili temel hükümler ve dikkat edilmesi gerekenler yer alacak.',
+'Zekât':'Bu bölümde zekâtın şartları ve temel hükümleri kaynak metne göre yer alacak.',
+'Hac':'Bu bölümde hac ibadetinin temel esasları ve uygulamaları yer alacak.',
+'Kurban':'Bu bölümde kurban ibadetiyle ilgili temel hükümler yer alacak.'
+};
+function lesson(n,name){
+ document.getElementById('topics').style.display='none';
+ const l=document.getElementById('lesson');l.style.display='block';
+ l.innerHTML='<h2>'+n+'. '+name+'</h2><p>'+texts[name]+'</p><div class="note">📌 Ders içeriği burada bölüm bölüm gösterilecek. İleri/geri ve favori sistemi de ekleyeceğiz.</div><div class="actions"><button onclick="backTopics()">← Konular</button><button class="fav" onclick="this.textContent='★ Favorilere eklendi'">☆ Favoriye Ekle</button></div>';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function backTopics(){document.getElementById('lesson').style.display='none';document.getElementById('topics').style.display='block';}
+</script>
+</body>
+</html>
