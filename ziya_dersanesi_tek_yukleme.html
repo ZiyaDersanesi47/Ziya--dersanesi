@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ziya Dersanesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f0e5;color:#304238}
+header{height:64px;background:#fffaf0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #e4ddce;position:sticky;top:0;z-index:10}
+.brand{font-size:20px;font-weight:800;color:#075b3b}.menu{font-size:28px;color:#075b3b;border:0;background:none}.login{background:#075b3b;color:#fff;border:0;border-radius:14px;padding:11px 16px;font-weight:800}
+main{max-width:950px;margin:auto;padding:24px 16px 100px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(145deg,#fffdf6,#e8dcc2);border-radius:26px;padding:32px 18px;text-align:center;margin-bottom:20px}.hero .icon{font-size:48px}.hero h1{font-size:32px;color:#075b3b;margin:7px 0}.hero p{color:#777;margin:0;font-size:16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:0;border-radius:18px;padding:20px;text-align:left;min-height:140px;cursor:pointer;box-shadow:0 4px 14px #0000000b;color:#304238}.card .ico{font-size:28px}.card b{display:block;font-size:20px;margin-top:7px}.card small{display:block;color:#777;margin-top:6px;font-size:14px}.g{background:#e6f0da}.y{background:#f8e7c7}.p{background:#e6dcf2}.b{background:#dcecf3}.c{background:#f3ead4}.r{background:#f5dadd}.x{background:#e5e8e3}.i{background:#eee9da}
+.head{display:flex;align-items:center;gap:8px;margin-bottom:16px}.back{border:0;background:none;font-size:30px;color:#075b3b}.head h2{color:#075b3b;margin:0}.topic{width:100%;border:0;border-radius:15px;background:#fffdf7;margin:8px 0;padding:15px;text-align:left;display:flex;align-items:center;gap:12px;box-shadow:0 3px 10px #0000000b;cursor:pointer}.num{width:38px;height:38px;border-radius:50%;background:#e7f0da;color:#075b3b;display:grid;place-items:center;font-weight:800}.topic b{font-size:17px}.topic small{display:block;color:#777;margin-top:3px}.lesson{display:none;background:#fffdf7;border-radius:18px;padding:20px;margin-top:15px;line-height:1.65}.lesson h2{color:#075b3b}.note{background:#f1eadb;padding:12px;border-radius:12px}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1;padding:12px;border-radius:11px;border:1px solid #075b3b;background:#fff;color:#075b3b;font-weight:700}.actions .fav{background:#075b3b;color:#fff}
+.infoBox{background:#fffdf7;border-radius:18px;padding:22px;text-align:center}.infoBox h2{color:#075b3b}.list{display:grid;gap:10px}.list div{background:#fffdf7;padding:16px;border-radius:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:74px;background:#075b3b;display:flex;justify-content:space-around;align-items:center;z-index:12}.bottom button{background:none;border:0;color:#fff;font-size:12px}.bottom span{display:block;font-size:23px;margin-bottom:2px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:20px}.box{width:min(420px,100%);background:#fffdf7;border-radius:22px;padding:25px;text-align:center}.box input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd5c5;border-radius:11px}.primary{width:100%;padding:13px;border:0;border-radius:12px;background:#075b3b;color:#fff;font-weight:800;margin-top:8px}.close{float:right;border:0;background:none;font-size:25px}
+@media(min-width:800px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><button class="menu">☰</button><div class="brand">☪ Ziya Dersanesi</div><button class="login" onclick="login()">Giriş Yap</button></header>
+<main>
+
+<section id="home" class="page active">
+<div class="hero"><div class="icon">☪</div><h1>Ziya Dersanesi</h1><p>İlim öğrenmek, Allah'a yaklaşmaktır.</p></div>
+<div class="cards">
+<button class="card g" onclick="page('ilmihal1')"><span class="ico">📗</span><b>İlmihal 1</b><small>Temel dini bilgiler</small></button>
+<button class="card y" onclick="page('ilmihal2')"><span class="ico">📕</span><b>İlmihal 2</b><small>İleri seviye dini bilgiler</small></button>
+<button class="card p" onclick="page('tecvid')"><span class="ico">📜</span><b>Tecvid</b><small>Kur'an okuma kuralları</small></button>
+<button class="card b" onclick="page('elifba')"><span class="ico">أب</span><b>Elif-Bâ</b><small>Harfleri öğreniyorum</small></button>
+<button class="card c" onclick="page('kuran')"><span class="ico">📖</span><b>Kur’an-ı Kerim</b><small>Okuma ve öğrenme</small></button>
+<button class="card r" onclick="page('favori')"><span class="ico">★</span><b>Favoriler</b><small>Kaydettiğin içerikler</small></button>
+<button class="card x" onclick="page('ayar')"><span class="ico">⚙️</span><b>Ayarlar</b><small>Uygulama ayarları</small></button>
+<button class="card i" onclick="page('hakkinda')"><span class="ico">ⓘ</span><b>Hakkında</b><small>Site bilgileri</small></button>
+</div>
+</section>
+
+<section id="ilmihal1" class="page">
+<div class="head"><button class="back" onclick="page('home')">‹</button><h2>İlmihal 1</h2></div>
+<div class="hero"><div class="icon">📗</div><h1>İlmihal 1</h1><p>Temel dini bilgiler</p></div>
+<div id="topics">
+<button class="topic" onclick="lesson(1,'İman')"><span class="num">1</span><div><b>İman</b><small>İman esasları ve temel bilgiler</small></div></button>
+<button class="topic" onclick="lesson(2,'Temizlik')"><span class="num">2</span><div><b>Temizlik</b><small>Abdest, gusül ve temizlik</small></div></button>
+<button class="topic" onclick="lesson(3,'Namaz')"><span class="num">3</span><div><b>Namaz</b><small>Namazın şartları ve kılınışı</small></div></button>
+<button class="topic" onclick="lesson(4,'Oruç')"><span class="num">4</span><div><b>Oruç</b><small>Oruçla ilgili temel bilgiler</small></div></button>
+<button class="topic" onclick="lesson(5,'Zekât')"><span class="num">5</span><div><b>Zekât</b><small>Zekâtın temel hükümleri</small></div></button>
+<button class="topic" onclick="lesson(6,'Hac')"><span class="num">6</span><div><b>Hac</b><small>Hac ibadetine giriş</small></div></button>
+<button class="topic" onclick="lesson(7,'Kurban')"><span class="num">7</span><div><b>Kurban</b><small>Kurban ibadeti hakkında bilgiler</small></div></button>
+</div><div id="lesson" class="lesson"></div>
+</section>
+
+<section id="ilmihal2" class="page"><div class="head"><button class="back" onclick="page('home')">‹</button><h2>İlmihal 2</h2></div><div class="infoBox"><h2>📕 İlmihal 2</h2><p>İleri seviye dini bilgiler burada yer alacak.</p></div></section>
+<section id="tecvid" class="page"><div class="head"><button class="back" onclick="page('home')">‹</button><h2>Tecvid</h2></div><div class="infoBox"><h2>📜 Tecvid</h2><p>Kur'an okuma kuralları ve dersleri burada yer alacak.</p></div></section>
+<section id="elifba" class="page"><div class="head"><button class="back" onclick="page('home')">‹</button><h2>Elif-Bâ</h2></div><div class="infoBox"><h2>🔤 Elif-Bâ</h2><p>Harfler, alıştırmalar ve okuma dersleri burada yer alacak.</p></div></section>
+<section id="kuran" class="page"><div class="head"><button class="back" onclick="page('home')">‹</button><h2>Kur’an-ı Kerim</h2></div><div class="infoBox"><h2>📖 Kur’an-ı Kerim</h2><p>Kur'an okuma ve öğrenme içerikleri burada yer alacak.</p></div></section>
+<section id="favori" class="page"><div class="head"><button class="back" onclick="page('home')">‹</button><h2>Favoriler</h2></div><div class="infoBox"><h2>⭐ Favoriler</h2><p>Favoriye eklediğin dersler burada görünecek.</p></div></section>
+<section id="ayar" class="page"><div class="head"><button class="back" onclick="page('home')">‹</button><h2>Ayarlar</h2></div><div class="list"><div>🌙 Karanlık mod — yakında</div><div>🔤 Yazı boyutu — yakında</div><div>🔔 Bildirimler — yakında</div></div></section>
+<section id="hakkinda" class="page"><div class="head"><button class="back" onclick="page('home')">‹</button><h2>Hakkında</h2></div><div class="infoBox"><h2>☪ Ziya Dersanesi</h2><p>Dinî bilgileri düzenli ve anlaşılır şekilde öğrenmek için hazırlanan eğitim platformu.</p></div></section>
+
+</main>
+<nav class="bottom"><button onclick="page('home')"><span>⌂</span>Ana Sayfa</button><button onclick="alert('Arama özelliği sonraki aşamada eklenecek.')"><span>⌕</span>Arama</button><button onclick="page('favori')"><span>☆</span>Favoriler</button><button onclick="page('ayar')"><span>⚙</span>Ayarlar</button></nav>
+
+<div id="modal" class="modal"><div class="box"><button class="close" onclick="closeLogin()">×</button><h2 style="color:#075b3b">Ziya Dersanesi</h2><p>Hesabına giriş yap</p><input type="email" placeholder="E-posta"><input type="password" placeholder="Şifre"><button class="primary" onclick="alert('Gerçek üyelik sistemi bir sonraki aşamada bağlanacak.')">Giriş Yap</button></div></div>
+
+<script>
+const texts={
+İman:'İman, kalbin tasdik etmesi ve kişinin iman esaslarını kabul etmesidir. Bu bölümün ayrıntılı ders metni seçilecek kaynağa göre eklenecek.',
+Temizlik:'Temizlik bölümünde abdest, gusül ve diğer temel temizlik konuları işlenecek.',
+Namaz:'Namaz bölümünde namazın şartları, vakitleri ve kılınışı işlenecek.',
+Oruç:'Oruç bölümünde orucun temel hükümleri ve dikkat edilmesi gereken konular işlenecek.',
+Zekât:'Zekât bölümünde zekâtın şartları ve temel hükümleri işlenecek.',
+Hac:'Hac bölümünde hac ibadetinin temel esasları işlenecek.',
+Kurban:'Kurban bölümünde kurban ibadetiyle ilgili temel bilgiler işlenecek.'
+};
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id==='ilmihal1'){document.getElementById('topics').style.display='block';document.getElementById('lesson').style.display='none'}}
+function lesson(n,name){document.getElementById('topics').style.display='none';let l=document.getElementById('lesson');l.style.display='block';l.innerHTML='<h2>'+n+'. '+name+'</h2><p>'+texts[name]+'</p><div class="note">📌 Ayrıntılı ders içeriğini burada bölüm bölüm yayınlayacağız.</div><div class="actions"><button onclick="page(\'ilmihal1\')">← Konular</button><button class="fav" onclick="this.textContent=\'★ Favorilere eklendi\'">☆ Favoriye Ekle</button></div>'}
+function login(){document.getElementById('modal').style.display='flex'}function closeLogin(){document.getElementById('modal').style.display='none'}
+</script>
+</body>
+</html>
