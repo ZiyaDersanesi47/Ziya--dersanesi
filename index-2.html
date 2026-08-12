@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ziya Dersanesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f0e5;color:#26352d}
+.top{height:64px;background:#fffaf0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5;border-bottom:1px solid #e5dece}
+.brand{font-weight:800;color:#075b3b;font-size:18px}.btn{border:0;border-radius:12px;padding:10px 13px;background:#075b3b;color:#fff;font-weight:700}
+.hero{margin:16px;padding:28px 18px;text-align:center;border-radius:22px;background:linear-gradient(145deg,#fffdf6,#e8dcc2)}
+.hero .icon{font-size:44px;color:#b28a35}.hero h1{margin:5px 0;color:#075b3b}.hero p{margin:0;color:#6d6b62}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 95px}
+.card{border:0;border-radius:16px;min-height:110px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:5px;font-size:17px;cursor:pointer;color:#31443a}.card small{font-size:12px;color:#686860}
+.g{background:#e7f0da}.y{background:#f7e7c8}.p{background:#e7ddf3}.b{background:#dcecf2}.c{background:#f2e9d5}.r{background:#f5dddd}.x{background:#e7e9e4}.i{background:#eee9dd}
+.content{display:none;margin:0 16px 95px;padding:18px;background:#fffdf7;border-radius:18px}.content h2{color:#075b3b}
+.nav{position:fixed;bottom:0;left:0;right:0;height:70px;background:#075b3b;display:flex;justify-content:space-around;align-items:center;z-index:10}.nav button{border:0;background:none;color:#d8e6d8;font-size:20px}.nav span{display:block;font-size:10px;margin-top:3px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:20px}.box{width:min(420px,100%);background:#fffdf7;border-radius:22px;padding:25px;text-align:center}.box input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd5c5;border-radius:11px}.close{float:right;border:0;background:none;font-size:25px}
+@media(min-width:800px){main{max-width:900px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">☪ Ziya Dersanesi</div><button class="btn" onclick="login()">Giriş Yap</button></header>
+<main>
+<section class="hero"><div class="icon">☪</div><h1>Ziya Dersanesi</h1><p>İlim öğrenmek, Allah'a yaklaşmaktır.</p></section>
+<section class="grid">
+<button class="card g" onclick="openC('İlmihal 1')">📗 <b>İlmihal 1</b><small>Temel dini bilgiler</small></button>
+<button class="card y" onclick="openC('İlmihal 2')">📕 <b>İlmihal 2</b><small>İleri seviye dini bilgiler</small></button>
+<button class="card p" onclick="openC('Tecvid')">📜 <b>Tecvid</b><small>Kur'an okuma kuralları</small></button>
+<button class="card b" onclick="openC('Elif-Bâ')">أب <b>Elif-Bâ</b><small>Harfleri öğreniyorum</small></button>
+<button class="card c" onclick="openC('Kur’an-ı Kerim')">📖 <b>Kur’an-ı Kerim</b><small>Okuma ve öğrenme</small></button>
+<button class="card r" onclick="openC('Favoriler')">⭐ <b>Favoriler</b><small>Kaydettiğin içerikler</small></button>
+<button class="card x" onclick="openC('Ayarlar')">⚙️ <b>Ayarlar</b><small>Uygulama ayarları</small></button>
+<button class="card i" onclick="openC('Hakkında')">ⓘ <b>Hakkında</b><small>Uygulama bilgileri</small></button>
+</section>
+<section id="content" class="content"></section>
+</main>
+<nav class="nav"><button>⌂<span>Ana Sayfa</span></button><button onclick="openC('Arama')">⌕<span>Arama</span></button><button onclick="openC('Favoriler')">☆<span>Favoriler</span></button><button onclick="openC('Ayarlar')">⚙<span>Ayarlar</span></button></nav>
+<div id="modal" class="modal"><div class="box"><button class="close" onclick="closeM()">×</button><h2 style="color:#075b3b">Ziya Dersanesi</h2><p>Hesabına giriş yap</p><input placeholder="E-posta"><input type="password" placeholder="Şifre"><button class="btn" style="width:100%;margin-top:8px" onclick="alert('Giriş sistemi sonraki aşamada gerçek hesaplara bağlanacak.')">Giriş Yap</button></div></div>
+<script>
+function openC(n){let c=document.getElementById('content');c.style.display='block';c.innerHTML='<h2>'+n+'</h2><p>Bu bölümün ders içeriklerini burada yayınlayacağız.</p><p><b>Ziya Dersanesi</b> ile ilim öğrenmeye devam et.</p>';c.scrollIntoView({behavior:'smooth'})}
+function login(){document.getElementById('modal').style.display='flex'}
+function closeM(){document.getElementById('modal').style.display='none'}
+</script>
+</body>
+</html>
